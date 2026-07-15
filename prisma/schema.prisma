@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// MÓDULO 1: GESTIÓN DE EDIFICIO
+// ============================================
+
+model Building {
+  id        String      @id @default(cuid())
+  nombre    String
+  direccion String?
+  notas     String?     @db.Text
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  apartments Apartment[]
+}
+
+model Apartment {
+  id          String   @id @default(cuid())
+  buildingId  String
+  numero      String
+  piso        Int?
+  habitaciones Int     @default(1)
+  estado      ApartmentStatus @default(DISPONIBLE)
+  notas       String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  building       Building         @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  tenants        Tenant[]
+  images         ApartmentImage[]
+
+  @@unique([buildingId, numero])
+}
+
+enum ApartmentStatus {
+  DISPONIBLE
+  OCUPADO
+  MANTENIMIENTO
+}
+
+model Tenant {
+  id           String        @id @default(cuid())
+  apartmentId  String
+  nombre       String
+  telefono     String?
+  email        String?
+  documentoId  String?
+  fechaIngreso DateTime
+  fechaSalida  DateTime?
+  montoRenta   Float
+  estado       TenantStatus  @default(ACTIVO)
+  notas        String?       @db.Text
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  apartment      Apartment       @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+  documents      LeaseDocument[]
+  payments       Payment[]
+
+  @@index([apartmentId])
+}
+
+enum TenantStatus {
+  ACTIVO
+  INACTIVO
+}
+
+model LeaseDocument {
+  id          String      @id @default(cuid())
+  tenantId    String
+  tipo        DocumentType
+  archivo     Bytes      @db.LongBlob
+  nombreFile  String
+  fechaSubida DateTime   @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+enum DocumentType {
+  CONTRATO
+  IDENTIFICACION
+  OTRO
+}
+
+model ApartmentImage {
+  id          String   @id @default(cuid())
+  apartmentId String
+  imagen      Bytes    @db.LongBlob
+  descripcion String?
+  fechaSubida DateTime @default(now())
+
+  apartment Apartment @relation(fields: [apartmentId], references: [id], onDelete: Cascade)
+
+  @@index([apartmentId])
+}
+
+model Payment {
+  id            String        @id @default(cuid())
+  tenantId      String
+  monto         Float
+  fecha         DateTime
+  mesCorrespondiente String
+  estado        PaymentStatus @default(PENDIENTE)
+  notas         String?       @db.Text
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+}
+
+enum PaymentStatus {
+  PAGADO
+  PENDIENTE
+}
+
+// ============================================
+// MÓDULO 2: INVENTARIO
+// ============================================
+
+model Product {
+  id            String   @id @default(cuid())
+  nombre        String
+  sku           String?  @unique
+  categoria     String?
+  descripcion   String?  @db.Text
+  precioCompra  Float?
+  precioVenta   Float?
+  stockActual   Int      @default(0)
+  stockMinimo   Int      @default(0)
+  unidadMedida  String?
+  imagen        Bytes?   @db.LongBlob
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  movements StockMovement[]
+}
+
+model StockMovement {
+  id        String          @id @default(cuid())
+  productId String
+  tipo      MovementType
+  cantidad  Int
+  fecha     DateTime        @default(now())
+  motivo    String?
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+enum MovementType {
+  ENTRADA
+  SALIDA
+}
