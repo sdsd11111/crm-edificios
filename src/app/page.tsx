@@ -204,10 +204,17 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Ocupación por Departamento */}
           <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
-            <h3 className="font-semibold text-[var(--text-primary)] mb-4">🏠 Estado de Ocupación</h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-[var(--text-primary)]">🏠 Estado de Ocupación</h3>
+              {(edificioCharts?.occupancyByDept?.length ?? 0) > 5 && (
+                <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-elevated)] px-2 py-1 rounded-full">
+                  {edificioCharts?.occupancyByDept?.length} deptos
+                </span>
+              )}
+            </div>
             {edificioCharts?.occupancyByDept.length ? (
               <div className="space-y-3">
-                {edificioCharts.occupancyByDept.map((apt) => (
+                {edificioCharts.occupancyByDept.slice(0, 5).map((apt) => (
                   <div key={apt.id} className="flex items-center gap-3">
                     <div className="w-14 text-sm font-medium text-[var(--text-secondary)] text-right font-mono">{apt.numero}</div>
                     <div className="flex-1 bg-[var(--bg-card-hover)] rounded-full h-8 overflow-hidden relative">
@@ -236,10 +243,17 @@ export default function DashboardPage() {
 
           {/* Ingresos por Departamento */}
           <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
-            <h3 className="font-semibold text-[var(--text-primary)] mb-4">💰 Ingresos por Depto</h3>
-            {edificioCharts?.incomeByDept.length ? (
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-[var(--text-primary)]">💰 Ingresos por Depto</h3>
+              {(edificioCharts?.incomeByDept?.length ?? 0) > 5 && (
+                <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-elevated)] px-2 py-1 rounded-full">
+                  Top 5 de {edificioCharts?.incomeByDept?.length}
+                </span>
+              )}
+            </div>
+            {edificioCharts?.incomeByDept?.length ? (
               <ResponsiveContainer width="100%" height={220}>
-                <BarChart data={edificioCharts.incomeByDept} layout="vertical" margin={{ left: 10 }}>
+                <BarChart data={edificioCharts.incomeByDept.slice(0, 5)} layout="vertical" margin={{ left: 10 }}>
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border-subtle)" />
                   <XAxis type="number" tickFormatter={(v) => `$${v}`} tick={{ fontSize: 11, fill: 'var(--text-secondary)' }} />
                   <YAxis dataKey="numero" width={50} type="category" tick={{ fontSize: 12, fontWeight: 500, fill: 'var(--text-secondary)' }} />
@@ -261,7 +275,7 @@ export default function DashboardPage() {
             <p className="text-xs text-[var(--text-muted)] mb-3">Días después del día 5</p>
             {edificioCharts?.collectionTime.data.length ? (
               <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={edificioCharts.collectionTime.data} margin={{ left: -10 }}>
+                <BarChart data={edificioCharts.collectionTime.data.slice(0, 5)} margin={{ left: -10 }}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-subtle)" />
                   <XAxis dataKey="tenantName" tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} angle={-20} textAnchor="end" height={60} />
                   <YAxis tick={{ fontSize: 11, fill: 'var(--text-secondary)' }} />
@@ -314,10 +328,17 @@ export default function DashboardPage() {
 
           {/* Permanencia de Inquilinos */}
           <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
-            <h3 className="font-semibold text-[var(--text-primary)] mb-4">👥 Antigüedad de Inquilinos</h3>
-            {edificioCharts?.tenantTenure.length ? (
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-[var(--text-primary)]">👥 Antigüedad de Inquilinos</h3>
+              {(edificioCharts?.tenantTenure?.length ?? 0) > 5 && (
+                <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-elevated)] px-2 py-1 rounded-full">
+                  {edificioCharts?.tenantTenure?.length} inquilinos
+                </span>
+              )}
+            </div>
+            {edificioCharts?.tenantTenure?.length ? (
               <div className="space-y-2">
-                {edificioCharts.tenantTenure.map((t) => (
+                {edificioCharts.tenantTenure.slice(0, 5).map((t) => (
                   <div key={t.id} className="flex items-center justify-between py-2 border-b border-[var(--border-subtle)] last:border-0">
                     <div>
                       <div className="text-sm font-medium text-[var(--text-secondary)]">{t.nombre}</div>
@@ -339,10 +360,17 @@ export default function DashboardPage() {
 
           {/* Inquilinos Atrasados */}
           <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
-            <h3 className="font-semibold text-[var(--text-primary)] mb-4">⚠️ Pagos Pendientes</h3>
-            {edificioKPIs?.lateTenants.count ? (
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-[var(--text-primary)]">⚠️ Pagos Pendientes</h3>
+              {(edificioKPIs?.lateTenants?.count ?? 0) > 5 && (
+                <span className="text-xs text-[var(--text-muted)] bg-[var(--bg-elevated)] px-2 py-1 rounded-full">
+                  +{(edificioKPIs?.lateTenants?.count ?? 0) - 5} más
+                </span>
+              )}
+            </div>
+            {edificioKPIs?.lateTenants?.count ? (
               <div className="space-y-2">
-                {edificioKPIs.lateTenants.tenants.map((t) => (
+                {edificioKPIs.lateTenants.tenants.slice(0, 5).map((t) => (
                   <Link 
                     key={t.id} 
                     href={`/edificio/inquilinos/${t.id}`}
