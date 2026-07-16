@@ -65,27 +65,27 @@ export default function EdificioPage() {
   ];
 
   if (loading) {
-    return <div className="flex justify-center p-8">Cargando...</div>;
+    return <div className="flex justify-center p-8 text-[var(--text-muted)]">Cargando...</div>;
   }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Edificios</h1>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)] font-display">Edificios</h1>
         <button
           onClick={() => { setEditingBuilding(null); setShowBuildingModal(true); }}
-          className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700"
+          className="px-4 py-2 text-sm bg-[var(--accent-primary)] text-[#0F1318] rounded-md hover:opacity-90 font-semibold"
         >
           + Edificio
         </button>
       </div>
 
       {buildings.length === 0 ? (
-        <div className="text-center py-12 text-zinc-500">
+        <div className="text-center py-12 text-[var(--text-muted)]">
           <p className="mb-4">No hay edificios registrados</p>
           <button
             onClick={() => setShowBuildingModal(true)}
-            className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            className="px-4 py-2 text-sm bg-[var(--accent-primary)] text-[#0F1318] rounded-md hover:opacity-90 font-semibold"
           >
             Crear primer edificio
           </button>
@@ -95,7 +95,7 @@ export default function EdificioPage() {
           data={buildings}
           columns={[
             { key: 'nombre', header: 'Nombre', render: (b) => (
-              <Link href={`/edificio/${b.id}`} className="font-medium text-blue-600 hover:underline">
+              <Link href={`/edificio/${b.id}`} className="font-medium text-[var(--accent-gold)] hover:underline">
                 {b.nombre}
               </Link>
             )},

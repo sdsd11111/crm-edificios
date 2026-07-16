@@ -58,17 +58,36 @@ export async function GET() {
           where: {
             fecha: { gte: currentMonthStart, lte: currentMonthEnd },
           },
-          orderBy: { fecha: 'desc' },
-          take: 1,
         },
         apartment: true,
       },
     });
 
+    // Calcular inquilinos con saldo pendiente (pagado < renta)
     const lateTenants = tenants.filter(t => {
       const dueDate = new Date(now.getFullYear(), now.getMonth(), DUE_DAY);
-      const hasPaidThisMonth = t.payments.some(p => p.estado === 'PAGADO');
-      return !hasPaidThisMonth && isAfter(now, dueDate);
+      // Calcular total pagado en el mes actual
+      const totalPaidThisMonth = t.payments
+        .filter(p => p.estado === 'PAGADO')
+        .reduce((sum, p) => sum + p.monto, 0);
+      // Un inquilino está atrasado si: es después del día de pago Y no ha pagado completo
+      const hasPartialPayment = totalPaidThisMonth > 0 && totalPaidThisMonth < t.montoRenta;
+      const hasNoPayment = totalPaidThisMonth === 0;
+      return (hasPartialPayment || hasNoPayment) && isAfter(now, dueDate);
+    }).map(t => {
+      const totalPaidThisMonth = t.payments
+        .filter(p => p.estado === 'PAGADO')
+        .reduce((sum, p) => sum + p.monto, 0);
+      const balanceOwed = t.montoRenta - totalPaidThisMonth;
+      return {
+        id: t.id,
+        nombre: t.nombre,
+        apartment: t.apartment.numero,
+        daysLate: differenceInDays(now, new Date(now.getFullYear(), now.getMonth(), DUE_DAY)),
+        balanceOwed,
+        montoRenta: t.montoRenta,
+        totalPaid: totalPaidThisMonth,
+      };
     });
 
     // 4. Contratos próximos a vencer (próximos 30 días) - basado en fechaIngreso + 1 año
@@ -170,12 +189,7 @@ export async function GET() {
         },
         lateTenants: {
           count: lateTenants.length,
-          tenants: lateTenants.slice(0, 5).map(t => ({
-            id: t.id,
-            nombre: t.nombre,
-            apartment: t.apartment.numero,
-            daysLate: differenceInDays(now, new Date(now.getFullYear(), now.getMonth(), DUE_DAY)),
-          })),
+          tenants: lateTenants.slice(0, 5),
         },
         expiringContracts: {
           count: expiringContracts.length,

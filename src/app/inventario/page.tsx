@@ -86,16 +86,16 @@ export default function InventarioPage() {
   const categorias = [...new Set(products.map(p => p.categoria).filter((c): c is string => c !== null))];
 
   if (loading) {
-    return <div className="flex justify-center p-8">Cargando...</div>;
+    return <div className="flex justify-center p-8 text-[var(--text-muted)]">Cargando...</div>;
   }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">Inventario</h1>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)] font-display">Inventario</h1>
         <button
           onClick={() => { setEditingProduct(null); setShowModal(true); }}
-          className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700"
+          className="px-4 py-2 text-sm bg-[var(--accent-primary)] text-[#0F1318] rounded-md hover:opacity-90 font-semibold"
         >
           + Producto
         </button>
@@ -108,13 +108,13 @@ export default function InventarioPage() {
           placeholder="Buscar por nombre o SKU..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 px-4 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800"
+          className="flex-1 px-4 py-2 border border-[var(--border-subtle)] rounded-md bg-[var(--bg-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
         {categorias.length > 0 && (
           <select
             value={categoria}
             onChange={(e) => setCategoria(e.target.value)}
-            className="px-4 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md bg-white dark:bg-zinc-800"
+            className="px-4 py-2 border border-[var(--border-subtle)] rounded-md bg-[var(--bg-base)] text-[var(--text-primary)]"
           >
             <option value="">Todas las categorías</option>
             {categorias.map((cat) => (
@@ -128,7 +128,7 @@ export default function InventarioPage() {
         data={products}
         columns={[
           { key: 'nombre', header: 'Producto', render: (p) => (
-            <Link href={`/inventario/${p.id}`} className="font-medium text-blue-600 hover:underline">
+            <Link href={`/inventario/${p.id}`} className="font-medium text-[var(--accent-gold)] hover:underline">
               {p.nombre}
             </Link>
           )},
@@ -136,7 +136,7 @@ export default function InventarioPage() {
           { key: 'categoria', header: 'Categoría' },
           { key: 'stockActual', header: 'Stock', render: (p) => (
             <div className="flex items-center gap-2">
-              <span className="font-medium">{p.stockActual}</span>
+              <span className="font-medium font-mono">{p.stockActual}</span>
               <StatusBadge
                 status={p.stockActual <= p.stockMinimo ? '¡Bajo!' : 'OK'}
                 type={getStockStatusType(p.stockActual, p.stockMinimo)}

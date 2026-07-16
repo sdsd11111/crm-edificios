@@ -43,7 +43,7 @@ export function FileUpload({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+      <label className="block text-sm font-medium text-[var(--text-secondary)]">
         {label}
       </label>
       
@@ -53,11 +53,11 @@ export function FileUpload({
             <img
               src={displayPreview}
               alt="Preview"
-              className="h-32 w-32 object-cover rounded-lg border border-zinc-300 dark:border-zinc-600"
+              className="h-32 w-32 object-cover rounded-lg border border-[var(--border-subtle)]"
             />
           ) : (
-            <div className="h-32 w-32 flex items-center justify-center rounded-lg border border-zinc-300 dark:border-zinc-600 bg-zinc-100 dark:bg-zinc-800">
-              <span className="text-sm text-zinc-500 truncate px-2">
+            <div className="h-32 w-32 flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card-hover)]">
+              <span className="text-sm text-[var(--text-muted)] truncate px-2">
                 {currentFile?.name || 'Archivo'}
               </span>
             </div>
@@ -77,7 +77,7 @@ export function FileUpload({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={uploading}
-        className="inline-flex items-center gap-2 px-4 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50"
+        className="inline-flex items-center gap-2 px-4 py-2 border border-[var(--border-subtle)] rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)] disabled:opacity-50"
       >
         {uploading ? 'Subiendo...' : label}
       </button>

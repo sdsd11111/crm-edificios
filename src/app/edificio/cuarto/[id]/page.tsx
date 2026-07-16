@@ -22,6 +22,13 @@ interface Tenant {
   estado: string;
   fechaIngreso: string;
   documents: Array<{ id: string; tipo: string; nombreFile: string }>;
+  payments: Array<{
+    id: string;
+    monto: number;
+    fecha: string;
+    mesCorrespondiente: string;
+    estado: string;
+  }>;
 }
 
 interface Apartment {
@@ -109,25 +116,25 @@ export default function ApartmentDetailPage({ params }: { params: Promise<{ id: 
   ];
 
   if (loading) {
-    return <div className="flex justify-center p-8">Cargando...</div>;
+    return <div className="flex justify-center p-8 text-[var(--text-muted)]">Cargando...</div>;
   }
 
   if (!apartment) {
-    return <div className="p-8 text-center text-red-500">Cuarto no encontrado</div>;
+    return <div className="p-8 text-center text-[var(--status-danger)]">Cuarto no encontrado</div>;
   }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <Link href={`/edificio/${apartment.building.id}`} className="text-blue-600 hover:underline mb-4 inline-block">
+      <Link href={`/edificio/${apartment.building.id}`} className="text-[var(--accent-gold)] hover:underline mb-4 inline-block">
         ← Volver a {apartment.building.nombre}
       </Link>
       
       <div className="flex justify-between items-start mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+          <h1 className="text-2xl font-bold text-[var(--text-primary)] font-display">
             Cuarto {apartment.numero}
           </h1>
-          <p className="text-zinc-500">{apartment.building.nombre}</p>
+          <p className="text-[var(--text-muted)]">{apartment.building.nombre}</p>
         </div>
         <StatusBadge status={apartment.estado} type={getApartmentStatusType(apartment.estado)} />
       </div>
@@ -136,30 +143,30 @@ export default function ApartmentDetailPage({ params }: { params: Promise<{ id: 
         {/* Main Info */}
         <div className="lg:col-span-2 space-y-8">
           {/* Apartment Details */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold mb-4">Información</h2>
+          <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
+            <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-4">Información</h2>
             <div className="grid grid-cols-2 gap-4 text-sm">
-              <div><span className="text-zinc-500">Piso:</span> {apartment.piso || '-'}</div>
-              <div><span className="text-zinc-500">Habitaciones:</span> {apartment.habitaciones}</div>
-              {apartment.notas && <div className="col-span-2"><span className="text-zinc-500">Notas:</span> {apartment.notas}</div>}
+              <div><span className="text-[var(--text-muted)]">Piso:</span> {apartment.piso || '-'}</div>
+              <div><span className="text-[var(--text-muted)]">Habitaciones:</span> {apartment.habitaciones}</div>
+              {apartment.notas && <div className="col-span-2"><span className="text-[var(--text-muted)]">Notas:</span> {apartment.notas}</div>}
             </div>
           </div>
 
           {/* Photos */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow p-6">
+          <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-lg font-semibold">Fotos ({apartment.images.length})</h2>
-              <label className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer">
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">Fotos ({apartment.images.length})</h2>
+              <label className="px-4 py-2 text-sm bg-[var(--accent-primary)] text-[#0F1318] rounded-md hover:opacity-90 cursor-pointer font-semibold">
                 {uploadingImage ? 'Subiendo...' : 'Subir Foto'}
                 <input type="file" accept="image/*" onChange={handleUploadImage} className="hidden" disabled={uploadingImage} />
               </label>
             </div>
             {apartment.images.length === 0 ? (
-              <p className="text-zinc-500 text-sm">Sin fotos</p>
+              <p className="text-[var(--text-muted)] text-sm">Sin fotos</p>
             ) : (
               <div className="grid grid-cols-3 gap-4">
                 {apartment.images.map((img) => (
-                  <div key={img.id} className="relative aspect-square bg-zinc-100 dark:bg-zinc-800 rounded-lg overflow-hidden">
+                  <div key={img.id} className="relative aspect-square bg-[var(--bg-card-hover)] rounded-lg overflow-hidden">
                     <img
                       src={`/api/files/${img.id}/image`}
                       alt={img.descripcion || 'Foto'}
@@ -177,28 +184,28 @@ export default function ApartmentDetailPage({ params }: { params: Promise<{ id: 
           </div>
 
           {/* Tenant History */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow p-6">
+          <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-lg font-semibold">Inquilinos ({apartment.tenants.length})</h2>
+              <h2 className="text-lg font-semibold text-[var(--text-primary)]">Inquilinos ({apartment.tenants.length})</h2>
               <button
                 onClick={() => setShowTenantModal(true)}
-                className="px-4 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                className="px-4 py-2 text-sm bg-[var(--accent-primary)] text-[#0F1318] rounded-md hover:opacity-90 font-semibold"
               >
                 + Inquilino
               </button>
             </div>
             {apartment.tenants.length === 0 ? (
-              <p className="text-zinc-500 text-sm">Sin inquilinos activos</p>
+              <p className="text-[var(--text-muted)] text-sm">Sin inquilinos activos</p>
             ) : (
               <div className="space-y-4">
                 {apartment.tenants.map((tenant) => (
-                  <div key={tenant.id} className="border-b border-zinc-100 dark:border-zinc-700 pb-4 last:border-0 last:pb-0">
+                  <div key={tenant.id} className="border-b border-[var(--border-subtle)] pb-4 last:border-0 last:pb-0">
                     <div className="flex justify-between items-start">
                       <div>
-                        <Link href={`/edificio/inquilinos/${tenant.id}`} className="font-medium text-blue-600 hover:underline">
+                        <Link href={`/edificio/inquilinos/${tenant.id}`} className="font-medium text-[var(--accent-gold)] hover:underline">
                           {tenant.nombre}
                         </Link>
-                        <p className="text-sm text-zinc-500">
+                        <p className="text-sm text-[var(--text-muted)]">
                           ${tenant.montoRenta.toLocaleString()} | Ingreso: {new Date(tenant.fechaIngreso).toLocaleDateString('es-ES')}
                         </p>
                       </div>
@@ -206,7 +213,7 @@ export default function ApartmentDetailPage({ params }: { params: Promise<{ id: 
                         <StatusBadge status={tenant.estado} type={tenant.estado === 'ACTIVO' ? 'success' : 'default'} />
                         <button
                           onClick={() => handleDeleteTenant(tenant.id)}
-                          className="text-red-600 hover:text-red-800 text-sm"
+                          className="text-[var(--status-danger)] hover:opacity-80 text-sm font-medium"
                         >
                           Eliminar
                         </button>
@@ -221,22 +228,74 @@ export default function ApartmentDetailPage({ params }: { params: Promise<{ id: 
 
         {/* Sidebar */}
         <div className="space-y-6">
+          {/* Rent Info */}
+          <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
+            <h3 className="font-semibold text-[var(--text-primary)] mb-4">💰 Renta Mensual</h3>
+            {apartment.tenants.filter(t => t.estado === 'ACTIVO').length === 0 ? (
+              <p className="text-[var(--text-muted)] text-sm">Sin inquilinos activos</p>
+            ) : (
+              <div className="space-y-4">
+                {apartment.tenants.filter(t => t.estado === 'ACTIVO').map((tenant) => {
+                  const totalPaid = tenant.payments
+                    .filter(p => p.estado === 'PAGADO')
+                    .reduce((sum, p) => sum + p.monto, 0);
+                  const balance = tenant.montoRenta - totalPaid;
+                  
+                  return (
+                    <div key={tenant.id} className="border-b border-[var(--border-subtle)] last:border-0 pb-4 last:pb-0">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm text-[var(--text-secondary)]">{tenant.nombre}</span>
+                        <StatusBadge status={tenant.estado} type={tenant.estado === 'ACTIVO' ? 'success' : 'default'} />
+                      </div>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-[var(--text-muted)]">Renta mensual:</span>
+                          <span className="font-medium text-[var(--text-primary)] font-mono">
+                            ${tenant.montoRenta.toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-[var(--text-muted)]">Total pagado:</span>
+                          <span className="font-medium text-[var(--status-success)] font-mono">
+                            ${totalPaid.toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-[var(--text-muted)]">Saldo:</span>
+                          <span className={`font-bold font-mono ${balance > 0 ? 'text-[var(--status-danger)]' : 'text-[var(--status-success)]'}`}>
+                            ${balance.toLocaleString()}
+                          </span>
+                        </div>
+                      </div>
+                      <Link 
+                        href={`/edificio/inquilinos/${tenant.id}`}
+                        className="block mt-2 text-center text-xs text-[var(--accent-gold)] hover:underline"
+                      >
+                        Ver detalles →
+                      </Link>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
           {/* Quick Stats */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg shadow p-6">
-            <h3 className="font-semibold mb-4">Resumen</h3>
+          <div className="bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)] p-6">
+            <h3 className="font-semibold text-[var(--text-primary)] mb-4">Resumen</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-zinc-500">Inquilinos activos</span>
-                <span className="font-medium">{apartment.tenants.length}</span>
+                <span className="text-[var(--text-muted)]">Inquilinos activos</span>
+                <span className="font-medium text-[var(--text-primary)]">{apartment.tenants.filter(t => t.estado === 'ACTIVO').length}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">Fotos</span>
-                <span className="font-medium">{apartment.images.length}</span>
+                <span className="text-[var(--text-muted)]">Fotos</span>
+                <span className="font-medium text-[var(--text-primary)]">{apartment.images.length}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-zinc-500">Renta total</span>
-                <span className="font-medium">
-                  ${apartment.tenants.reduce((sum, t) => sum + t.montoRenta, 0).toLocaleString()}
+                <span className="text-[var(--text-muted)]">Renta total</span>
+                <span className="font-medium text-[var(--text-primary)] font-mono">
+                  ${apartment.tenants.filter(t => t.estado === 'ACTIVO').reduce((sum, t) => sum + t.montoRenta, 0).toLocaleString()}
                 </span>
               </div>
             </div>

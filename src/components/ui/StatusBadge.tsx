@@ -3,12 +3,13 @@ interface StatusBadgeProps {
   type?: 'default' | 'success' | 'warning' | 'danger' | 'info';
 }
 
+// Dark theme: colored background at 15-18% opacity + solid colored text + colored border at 40%
 const typeStyles: Record<string, string> = {
-  default: 'bg-zinc-100 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-200',
-  success: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  warning: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-  danger: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
-  info: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
+  default: 'bg-[var(--bg-card-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)]',
+  success: 'bg-[var(--status-success)]/18 text-[var(--status-success)] border border-[var(--status-success)]/40',
+  warning: 'bg-[var(--status-warning)]/18 text-[var(--status-warning)] border border-[var(--status-warning)]/40',
+  danger: 'bg-[var(--status-danger)]/18 text-[var(--status-danger)] border border-[var(--status-danger)]/40',
+  info: 'bg-[var(--status-info)]/18 text-[var(--status-info)] border border-[var(--status-info)]/40',
 };
 
 export function StatusBadge({ status, type = 'default' }: StatusBadgeProps) {

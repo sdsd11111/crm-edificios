@@ -30,15 +30,15 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
         />
         
         {/* Modal */}
-        <div className={`relative w-full ${sizeClasses[size]} bg-white dark:bg-zinc-900 rounded-lg shadow-xl`}>
+        <div className={`relative w-full ${sizeClasses[size]} bg-[var(--bg-card)] rounded-lg border border-[var(--border-subtle)]`}>
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-700 px-6 py-4">
-            <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-6 py-4">
+            <h3 className="text-lg font-semibold text-[var(--text-primary)]">
               {title}
             </h3>
             <button
               onClick={onClose}
-              className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+              className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
               ✕
             </button>

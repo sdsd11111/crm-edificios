@@ -23,37 +23,37 @@ export function DataTable<T extends { id: string }>({
 }: DataTableProps<T>) {
   if (data.length === 0) {
     return (
-      <div className="text-center py-12 text-zinc-500">
+      <div className="text-center py-12 text-[var(--text-muted)]">
         {emptyMessage}
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-700">
-      <table className="min-w-full divide-y divide-zinc-200 dark:divide-zinc-700">
-        <thead className="bg-zinc-50 dark:bg-zinc-800">
+    <div className="overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
+      <table className="min-w-full">
+        <thead className="bg-[var(--bg-elevated)]">
           <tr>
             {columns.map((col) => (
               <th
                 key={col.key}
-                className="px-4 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider"
+                className="px-4 py-3 text-left text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider"
               >
                 {col.header}
               </th>
             ))}
             {(onEdit || onDelete) && (
-              <th className="px-4 py-3 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-right text-xs font-medium text-[var(--text-secondary)] uppercase tracking-wider">
                 Acciones
               </th>
             )}
           </tr>
         </thead>
-        <tbody className="bg-white dark:bg-zinc-900 divide-y divide-zinc-200 dark:divide-zinc-700">
+        <tbody className="bg-[var(--bg-card)] divide-y divide-[var(--border-subtle)]">
           {data.map((item) => (
-            <tr key={item.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-800">
+            <tr key={item.id} className="hover:bg-[var(--bg-card-hover)]">
               {columns.map((col) => (
-                <td key={col.key} className="px-4 py-3 text-sm text-zinc-900 dark:text-zinc-100">
+                <td key={col.key} className="px-4 py-3 text-sm text-[var(--text-primary)] font-mono text-sm">
                   {col.render ? col.render(item) : (item as Record<string, unknown>)[col.key] as ReactNode}
                 </td>
               ))}
@@ -63,7 +63,7 @@ export function DataTable<T extends { id: string }>({
                     {onEdit && (
                       <button
                         onClick={() => onEdit(item)}
-                        className="text-blue-600 hover:text-blue-800 dark:text-blue-400"
+                        className="text-[var(--accent-gold)] hover:text-[var(--accent-primary)] font-medium"
                       >
                         Editar
                       </button>
@@ -71,7 +71,7 @@ export function DataTable<T extends { id: string }>({
                     {onDelete && (
                       <button
                         onClick={() => onDelete(item)}
-                        className="text-red-600 hover:text-red-800 dark:text-red-400"
+                        className="text-[var(--status-danger)] hover:text-[var(--status-danger)]/80 font-medium"
                       >
                         Eliminar
                       </button>

@@ -41,6 +41,16 @@ export function Form<T>({
     const formData = new FormData(e.currentTarget);
     const rawData: Record<string, unknown> = {};
     
+    // First, include initialData fields (like tenantId, productId, etc.)
+    if (initialData) {
+      Object.entries(initialData).forEach(([key, value]) => {
+        if (value !== undefined) {
+          rawData[key] = value;
+        }
+      });
+    }
+    
+    // Then override with form field values
     fields.forEach((field) => {
       const value = formData.get(field.name);
       if (field.type === 'number') {
@@ -82,16 +92,16 @@ export function Form<T>({
         
         return (
           <div key={field.name}>
-            <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            <label className="block text-sm font-medium text-[var(--text-secondary)]">
               {field.label}
-              {field.required && <span className="text-red-500 ml-1">*</span>}
+              {field.required && <span className="text-[var(--status-danger)] ml-1">*</span>}
             </label>
             
             {field.type === 'select' ? (
               <select
                 name={field.name}
                 defaultValue={value as string || ''}
-                className="mt-1 block w-full rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               >
                 <option value="">Seleccionar...</option>
                 {field.options?.map((opt) => (
@@ -106,7 +116,7 @@ export function Form<T>({
                 defaultValue={value as string || ''}
                 placeholder={field.placeholder}
                 rows={3}
-                className="mt-1 block w-full rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
             ) : (
               <input
@@ -114,12 +124,12 @@ export function Form<T>({
                 name={field.name}
                 defaultValue={value as string || ''}
                 placeholder={field.placeholder}
-                className="mt-1 block w-full rounded-md border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="mt-1 block w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-base)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-gold)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-gold)]"
               />
             )}
             
             {error && (
-              <p className="mt-1 text-sm text-red-600 dark:text-red-400">{error}</p>
+              <p className="mt-1 text-sm text-[var(--status-danger)]">{error}</p>
             )}
           </div>
         );
@@ -131,7 +141,7 @@ export function Form<T>({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex-1 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex-1 bg-[var(--accent-primary)] text-[#0F1318] py-2 px-4 rounded-md hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
         >
           {isSubmitting ? 'Guardando...' : submitLabel}
         </button>
@@ -139,7 +149,7 @@ export function Form<T>({
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 border border-zinc-300 dark:border-zinc-600 rounded-md hover:bg-zinc-50 dark:hover:bg-zinc-800"
+            className="px-4 py-2 border border-[var(--border-subtle)] rounded-md text-[var(--text-secondary)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
           >
             Cancelar
           </button>
